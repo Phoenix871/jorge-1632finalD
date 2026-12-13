@@ -49,7 +49,15 @@ public class Vertex {
 
 
     //Need to think a little for this one.
-    public void rotate(Double degree) {
+    public Vertex rotate(Double degree) {
+        //Need to convert degree to radians
+        double radians = Math.toRadians(degree); //converts our double to radians
 
+        //The new x and y vals, creating using the formula x' = x*cos(rad) - y*sin(rad)
+        double newX = (xPosition * Math.cos(radians) - (yPosition * Math.sin(radians))); //created using the formula x' = x*cos(rad) - y*sin(rad)
+        double newY = (xPosition * Math.sin(radians) + (yPosition * Math.cos(radians))); //created using the formula y' = x*sin(rad) + y*cos(rad)
+
+        //return a new Vertex based on these new coordinates
+        return new Vertex(newX, newY);
     }
 }

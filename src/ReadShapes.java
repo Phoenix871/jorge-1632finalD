@@ -54,6 +54,9 @@ public class ReadShapes {
             //Add the new polygon to our arraylist of polygons
             shapes.add(pTemp);
         }
+
+        //Close the scanner
+        fileInput.close();
     }
 
     /**

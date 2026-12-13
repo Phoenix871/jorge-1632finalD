@@ -61,12 +61,4 @@ public class WrapShape {
         System.out.printf("Minimum area = %.3f%n", minBox); //Cuts off the number at three decimal spaces
         System.out.printf("Maximum area = %.3f%n", maxBox); //Ditto ^
     }
-
-    /**
-     * A method to simply reset the max and min box areas
-     */
-    public void reset() {
-        maxBox = 0;
-        minBox = Double.MAX_VALUE;
-    }
 }

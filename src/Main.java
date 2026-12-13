@@ -1,3 +1,7 @@
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
 /**
  * @author Carter Jorgensen
  * Date: 12 / 13 / 2026
@@ -5,52 +9,42 @@
  */
 public class Main {
     public static void main(String[] args) {
+        //Create a scanner that represents the users input
+        Scanner userInput = new Scanner(System.in);
 
-        //Test for one shape
-        Polygon p = new Polygon();
-        p.addVertex(new Vertex(10,10));
-        p.addVertex(new Vertex(10,20));
-        p.addVertex(new Vertex(20,20));
-        p.addVertex(new Vertex(20,10));
+        //Prompt the user
+        System.out.println("Welcome to WrapIt!");
+        System.out.println("Please Enter the name of the file whose polygons you would like wrapped: ");
 
-        //Test for another shape
-        Polygon p2 = new Polygon();
-        p2.addVertex(new Vertex(-3,5));
-        p2.addVertex(new Vertex(7,9));
-        p2.addVertex(new Vertex(17,5));
+        //Gathers users answer (aka the name of the file or location I should say)
+        String fileName = userInput.nextLine();
+        //String that 100% works "Files/SampleTest.txt"
 
-        //Try one unusual shape
-        Polygon p3 = new Polygon();
-        p3.addVertex(new Vertex(5.23,2.432));
-        p3.addVertex(new Vertex(-42.5323123,6.5));
-        p3.addVertex(new Vertex(1.23231,3.5));
-        p3.addVertex(new Vertex(8.12556,9.66));
-        p3.addVertex(new Vertex(6,2));
-        p3.addVertex(new Vertex(5,33.3233213));
+        try {
+            //Create a new ReadShapes object
+            ReadShapes reader = new ReadShapes();
 
+            //Reads the given file
+            reader.readFromFile(fileName);
 
-        WrapShape presentWrapper = new WrapShape();
+            //Gives the arrayList of polygons gathered
+            ArrayList<Polygon> shapes = reader.getShapes();
 
-        presentWrapper.wrap(p);
-        presentWrapper.printWrap();
+            System.out.println("The Results: ");
+            for (Polygon p : shapes) { //Loops through all polygons in shapes
+                //Creates a new WrapShape object
+                WrapShape presentWrapper = new WrapShape();
 
-        WrapShape presentWrapper2 = new WrapShape();
+                presentWrapper.wrap(p); //Problem solving method
 
-        presentWrapper2.wrap(p2);
-        presentWrapper2.printWrap();
+                presentWrapper.printWrap(); //Prints out results
+            }
 
-        WrapShape presentWrapper3 = new WrapShape();
-
-        presentWrapper3.wrap(p3);
-        presentWrapper3.printWrap();
-
-        //try rotating the shape p3
-        Polygon p4 = p3.rotateShape(24.34);
-
-        WrapShape presentWrapper4 = new WrapShape();
-
-        presentWrapper4.wrap(p4);
-        presentWrapper4.printWrap();
+            userInput.close(); //closes the scanner
+        }
+        catch (FileNotFoundException e) { //If the file is not found
+            System.out.println("ERROR: File could not be found!");
+        }
 
     }
 }

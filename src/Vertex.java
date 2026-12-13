@@ -47,8 +47,11 @@ public class Vertex {
     //Getters for both x and y makes sense but setters don't make sense.
     //Nobody should be able to change a point after it's initialized
 
-
-    //Need to think a little for this one.
+    /**
+     * A method that returns a new vertex that is rotated according to the degree entered
+     * @param degree The degree to rotate a vertex by
+     * @return A new rotated Vertex
+     */
     public Vertex rotate(Double degree) {
         //Need to convert degree to radians
         double radians = Math.toRadians(degree); //converts our double to radians

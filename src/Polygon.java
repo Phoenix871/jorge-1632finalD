@@ -59,7 +59,7 @@ public class Polygon {
     }
 
     /**
-     * A method that will rotate all points in the shape and return a new Polygon object
+     * A method that will rotate all points in the shape and return a new Polygon object because I don't want to damage the original object
      * @param degree The degree at which to rotate
      * @return A new Polygon object
      */
@@ -78,5 +78,46 @@ public class Polygon {
         else { //If the Polygon is empty
             return new Polygon();
         }
+    }
+
+    /**
+     * A method to find the largest x and y and the smallest x and y in the polygon
+     * 0th index = max X, 1st index = min X, 2nd index = max Y, 3rd index = min Y
+     * @return An array containing the largest and smallest x's and y's
+     */
+    public double[] findMaxAndMin() {
+        double maxX = Double.NEGATIVE_INFINITY; //The max X
+        double maxY = Double.NEGATIVE_INFINITY; //The max Y
+        double minX = Double.POSITIVE_INFINITY; //The min X
+        double minY = Double.POSITIVE_INFINITY; //The min Y
+
+        //The Array all values will be stored in
+        double[] minAndMax = new double[4];
+
+        //A loop that will go through all points
+        for (Vertex v : points) {
+            //Get temporary values for the x and y positions
+            double tempX = v.getxPosition();
+            double tempY = v.getyPosition();
+
+            //here comes the if's
+            if (tempX > maxX) { //Checks if X is greater than the max
+                maxX = tempX;
+            }
+            if (tempY > maxY) { //Checks if Y is greater than the max
+                maxY = tempY;
+            }
+            if (tempX < minX) { //Checks if X is less than the min
+                minX = tempX;
+            }
+            if (tempY < minY) { //Checks if Y is less than the min
+                minY = tempY;
+            }
+        }
+
+        //Store values
+        minAndMax[0] = maxX; minAndMax[1] = minX; minAndMax[2] = maxY; minAndMax[3] = minY;
+
+        return minAndMax;
     }
 }

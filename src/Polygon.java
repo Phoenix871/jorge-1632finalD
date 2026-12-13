@@ -22,6 +22,10 @@ public class Polygon {
      * @param pts The list of Vertices that shape will have
      */
     public Polygon(ArrayList<Vertex> pts) {
+        if (pts == null) { //checks to make sure that pts isn't a null object
+            throw new IllegalArgumentException("Set of points can't be null");
+        }
+
         this.points = new ArrayList<>(pts); //helps to protect original arraylist
     }
 
@@ -49,7 +53,7 @@ public class Polygon {
      * @param v The vertex to be removed
      */
     public void removeVertex(Vertex v) {
-        if (points.contains(v) || v != null) { //Checks to make sure the vertex is in points and isn't null
+        if (points.contains(v) && v != null) { //Checks to make sure the vertex is in points and isn't null
             points.remove(v); //removes vertex
         }
     }

@@ -5,8 +5,8 @@
  */
 public class Vertex {
     //Attributes
-    private Double xPosition;
-    private Double yPosition;
+    private final double xPosition;
+    private final double yPosition;
 
     //Constructors
     /**

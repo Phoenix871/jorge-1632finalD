@@ -7,7 +7,7 @@ import java.util.ArrayList;
  */
 public class Polygon {
     //Attributes
-    private ArrayList<Vertex> points;
+    private final ArrayList<Vertex> points;
 
     //Constructors
     /**

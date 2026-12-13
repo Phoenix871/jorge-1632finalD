@@ -8,7 +8,7 @@ public class WrapShape {
     private double maxBox;
     private double minBox;
     private static int presentCount = 0; //keeps track of total presents wrapped
-    private int presentNumber; //stores THIS presents number
+    private final int presentNumber; //stores THIS presents number
 
     //Constructors
     /**

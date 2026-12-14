@@ -32,27 +32,34 @@ public class ReadShapes {
             //Store the vertex count
             int vertexCount = fileInput.nextInt();
 
-            //Check if it is zero
-            if (vertexCount == 0) {
-                break; //Program finished
+            //Check if there are less than 3 vertices
+            if (vertexCount < 3) {
+                for (int i = 0; i < vertexCount; i++) { //Skips over shapes that don't have at least 3 vertices
+                    fileInput.nextDouble(); fileInput.nextDouble(); //skips over the irrelevant points
+                }
+                //Checks to make sure the vertex count isn't zero
+                if (vertexCount == 0) {
+                    break; //Program finished
+                }
             }
+            else { //There are more than 2 vertices
+                //Create a new Polygon object to be added
+                Polygon pTemp = new Polygon();
 
-            //Create a new Polygon object to be added
-            Polygon pTemp = new Polygon();
+                //run through all the vertices in the file
+                for (int i = 0; i < vertexCount; i++) {
+                    //Store the x value
+                    double tempX = fileInput.nextDouble();
+                    //Store the y value
+                    double tempY = fileInput.nextDouble();
 
-            //run through all the vertices in the file
-            for (int i = 0; i < vertexCount; i++) {
-                //Store the x value
-                double tempX = fileInput.nextDouble();
-                //Store the y value
-                double tempY = fileInput.nextDouble();
+                    //add the new vertex to pTemp
+                    pTemp.addVertex(new Vertex(tempX, tempY));
+                }
 
-                //add the new vertex to pTemp
-                pTemp.addVertex(new Vertex(tempX,tempY));
+                //Add the new polygon to our arraylist of polygons
+                shapes.add(pTemp);
             }
-
-            //Add the new polygon to our arraylist of polygons
-            shapes.add(pTemp);
         }
 
         //Close the scanner
